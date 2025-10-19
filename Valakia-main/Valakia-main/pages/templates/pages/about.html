@@ -1,0 +1,60 @@
+{% extends 'pages/base.html' %}
+{% block title %} {{title}} {% endblock %}
+{% block header_title %} {{subtitle}} {% endblock %}
+{% block content %}
+<div class="container my-5 space-y-10">
+	<!-- Sobre nuestra tienda -->
+		<section class="bg-white rounded-xl shadow p-6 mb-8">
+			<h2 class="text-2xl font-bold mb-4 text-red-900">Sobre nuestra tienda</h2>
+			<div class="flex flex-col md:flex-row items-center gap-6">
+				<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Tienda de tecnología" class="rounded-lg object-cover w-full md:w-1/2 max-h-72">
+				<p class="text-gray-700 text-lg flex-1">
+					En Valakia, somos una tienda especializada en la venta de computadores y electrodomésticos de última generación. Desde nuestros inicios, nos hemos comprometido a ofrecer productos de alta calidad, tecnología de punta y un servicio al cliente excepcional. Nuestra pasión es ayudarte a encontrar el equipo perfecto para tu hogar o negocio, siempre con la mejor asesoría y garantía.
+				</p>
+			</div>
+		</section>
+
+	<!-- Fundadores -->
+		<section class="bg-white rounded-xl shadow p-6 mb-8">
+			<h2 class="text-2xl font-bold mb-4 text-red-900">Fundadores</h2>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+				<div class="flex items-center space-x-4">
+					<img src="../../../media/products/victor.jpeg" alt="Fundador 1" class="w-20 h-20 rounded-full">
+					<div>
+						<h3 class="font-semibold text-lg">Victor Chavez</h3>
+						<p class="text-gray-600">Ingeniero de sistemas y apasionado por la tecnología. Victor lidera la visión tecnológica de Valakia.</p>
+					</div>
+				</div>
+				<div class="flex items-center space-x-4">
+					<img src="../../../media/products/jose.jpeg" alt="Fundadora 2" class="w-20 h-20 rounded-full">
+					<div>
+						<h3 class="font-semibold text-lg">Juan Jose Montoya</h3>
+						<p class="text-gray-600">Especialista en ventas y atención al cliente. Juan Jose se encarga de que cada cliente viva una experiencia única y encuentre el producto ideal para sus necesidades.</p>
+					</div>
+				</div>
+				<div class="flex items-center space-x-4">
+					<img src="../../../media/products/mafla.jpeg" alt="Fundador 3" class="w-20 h-20 rounded-full">
+					<div>
+						<h3 class="font-semibold text-lg">Maflita</h3>
+						<p class="text-gray-600">que parche el mafla y sizas la mera energia</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	<!-- Visión y Misión -->
+	<section class="bg-white rounded-xl shadow p-6">
+		<h2 class="text-2xl font-bold mb-4 text-red-900">Visión y Misión</h2>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+			<div>
+				<h3 class="font-semibold text-lg mb-2">Visión</h3>
+				<p class="text-gray-700">Ser la tienda líder en tecnología y electrodomésticos en la región, reconocida por la innovación, calidad y confianza que brindamos a nuestros clientes.</p>
+			</div>
+			<div>
+				<h3 class="font-semibold text-lg mb-2">Misión</h3>
+				<p class="text-gray-700">Ofrecer computadores y electrodomésticos de alta calidad, con un servicio personalizado y soluciones tecnológicas que mejoren la vida de nuestros clientes.</p>
+			</div>
+		</div>
+	</section>
+</div>
+{% endblock %}

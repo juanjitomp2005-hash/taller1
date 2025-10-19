@@ -1,0 +1,93 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+
+{% block title %} {{ title }} {% endblock %}
+{% block header_title %} {{ subtitle }} {% endblock %}
+
+{% block content %}
+<form method="get" class="mb-4 d-flex flex-wrap align-items-center gap-2">
+  <input type="text" name="q" class="form-control w-auto" placeholder="Buscar por nombre..." value="{{ query|default:'' }}">
+  <select name="order" class="form-select w-auto">
+    <option value="">Ordenar por</option>
+    <option value="price_asc" {% if request.GET.order == 'price_asc' %}selected{% endif %}>Menor precio</option>
+    <option value="price_desc" {% if request.GET.order == 'price_desc' %}selected{% endif %}>Mayor precio</option>
+  </select>
+  <button type="submit" class="bg-red-900 text-white py-2 px-4 rounded">Filtrar</button>
+</form>
+
+<div class="row g-3">
+  {% for product in products %}
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex align-items-stretch">
+      <div class="card h-100 w-100 shadow-sm flex-grow-1 flex-column d-flex">
+        {% if product.image %}
+          <div class="w-100 d-flex justify-content-center align-items-center" style="height: 180px;">
+            <img src="{{ product.image.url }}" class="img-fluid rounded mx-auto d-block" alt="{{ product.name }}" style="max-height: 160px; object-fit: contain; width: auto; max-width: 100%;">
+          </div>
+        {% else %}
+          <div class="w-100 d-flex justify-content-center align-items-center" style="height: 180px;">
+            <img src="{% static 'img/no-image.png' %}" class="img-fluid rounded mx-auto d-block" alt="No image" style="max-height: 160px; object-fit: contain; width: auto; max-width: 100%;">
+          </div>
+        {% endif %}
+        <div class="card-body text-center d-flex flex-column flex-grow-1">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text text-muted">{{ product.price }} COP</p>
+          <a href="{% url 'show' id=product.id %}" class="btn btn-primary btn-sm mb-2">Ver detalles</a>
+          {% if user.is_authenticated %}
+            <button type="button" 
+                    class="btn btn-success btn-sm add-to-cart-btn" 
+                    data-product-id="{{ product.id }}" 
+                    data-csrf-token="{{ csrf_token }}">
+              Añadir al carrito
+            </button>
+          {% else %}
+            <a href="{% url 'login' %}?next={% url 'products' %}" 
+               class="btn btn-warning btn-sm">
+              Inicia sesión para comprar
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-center">No hay productos disponibles.</p>
+  {% endfor %}
+</div>
+
+<!-- 🎉 Script para añadir productos al carrito -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.add-to-cart-btn').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        const productId = btn.getAttribute('data-product-id');
+        const csrfToken = btn.getAttribute('data-csrf-token');
+        fetch(`/cart/add/${productId}/`, {
+          method: 'POST',
+          headers: {
+            'X-CSRFToken': csrfToken,
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            confetti({
+              particleCount: 100,
+              spread: 70,
+              origin: { y: 0.7 }
+            });
+            // Actualizar contador carrito
+            document.querySelectorAll('.cart-count-badge').forEach(function(el){
+              el.textContent = data.cart_count;
+              el.style.display = data.cart_count > 0 ? '' : 'none';
+            });
+          } else {
+            alert("Ocurrió un error al añadir el producto.");
+          }
+        })
+        .catch(err => console.error(err));
+      });
+    });
+  });
+</script>
+{% endblock %}
